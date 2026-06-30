@@ -48,11 +48,6 @@ Database:
 * PostgreSQL
 * Prisma ORM
 
-Infrastructure:
-
-* Docker
-* Docker Compose
-
 Authentication:
 
 * JWT
@@ -110,7 +105,7 @@ NODE_ENV=development
 
 PORT=3000
 
-DATABASE_URL=postgresql://postgres:password@localhost:5433/fintrack_dev
+DATABASE_URL=postgresql://postgres:password@localhost:5432/fintrack_dev
 
 JWT_SECRET=your_secret_key
 ```
@@ -122,25 +117,19 @@ JWT_SECRET=your_secret_key
 Clone repository:
 
 ```bash
-git clone https://github.com/mafeHumnz/fintrack_api.git
+git clone https://github.com/your-username/finance-node-test.git
 ```
 
 Enter project:
 
 ```bash
-cd fintrack_api
+cd finance-node-test
 ```
 
 Install dependencies:
 
 ```bash
 npm install
-```
-
-Start PostgreSQL container:
-
-```bash
-docker compose up -d
 ```
 
 Generate Prisma client:
@@ -193,9 +182,3 @@ feature/auth-jwt
 feature/user-module
 feature/transaction-module
 ```
-
----
-
-## Author
-
-Maria Humanez Barrera
