@@ -143,7 +143,7 @@ curl -X DELETE http://localhost:3000/transactions/1/labels/2
 
 ## Notes and next steps
 
-If you want, I can now create a release zip of the repository including the Git history and attach it for submission.
 ---
 
  
+
