@@ -1,94 +1,107 @@
 // This is your Prisma schema file,
 // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
 generator client {
-  provider = "prisma-client"
-  output   = "../src/generated/prisma"
+  provider = "prisma-client-js"
 }
 
 datasource db {
   provider = "postgresql"
 }
 
-// Define your database models here
-
 model User {
-  id        Int      @id @default(autoincrement())
+  id        Int       @id @default(autoincrement())
   name      String
-  email     String   @unique
+  email     String    @unique
   password  String
-  accounts   Account[]
-  categories  Category[]
-  budgets    Budget[]
-  goals      Goal[]
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  accounts  Account[]
+  categories Category[]
+  budgets   Budget[]
+  goals     Goal[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
 }
 
 model Account {
-  id        Int      @id @default(autoincrement())
-  name      String
-  balance   Float    @default(0)
-  currency  String   @default("COP")
-  type      String   @default("Cash")
-  userId    Int
-  user      User     @relation(fields: [userId], references: [id])
+  id          Int          @id @default(autoincrement())
+  name        String
+  balance     Float        @default(0)
+  currency    String       @default("COP")
+  type        String       @default("Cash")
+  userId      Int
+  user        User         @relation(fields: [userId], references: [id])
   transactions Transaction[]
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
 }
 
 model Category {
-  id        Int      @id @default(autoincrement())
-  name      String
-  type      String   @default("Expense")
-  userId    Int
-  user      User     @relation(fields: [userId], references: [id])
+  id          Int          @id @default(autoincrement())
+  name        String
+  type        String       @default("Expense")
+  userId      Int
+  user        User         @relation(fields: [userId], references: [id])
   transactions Transaction[]
-  budgets    Budget[]
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  budgets     Budget[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
 }
 
 model Budget {
-  id        Int      @id @default(autoincrement())
-  name      String
-  amount    Float
-  month     Int
-  year      Int
-  userId    Int
+  id         Int      @id @default(autoincrement())
+  name       String
+  amount     Float
+  month      Int
+  year       Int
+  userId     Int
   categoryId Int
-  category  Category @relation(fields: [categoryId], references: [id])
-  user      User     @relation(fields: [userId], references: [id])
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  category   Category @relation(fields: [categoryId], references: [id])
+  user       User     @relation(fields: [userId], references: [id])
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
 }
 
 model Goal {
-  id        Int      @id @default(autoincrement())
-  name      String
-  targetAmount    Float
-  currentAmount   Float    @default(0)
-  targetDate   DateTime
-  userId    Int
-  user      User     @relation(fields: [userId], references: [id])
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id            Int      @id @default(autoincrement())
+  name          String
+  targetAmount  Float
+  currentAmount Float    @default(0)
+  targetDate    DateTime
+  userId        Int
+  user          User     @relation(fields: [userId], references: [id])
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
 }
 
 model Transaction {
-  id          Int      @id @default(autoincrement())
+  id          Int               @id @default(autoincrement())
   amount      Float
   description String?
-  type        String   @default("Expense")
-  date        DateTime @default(now())
+  type        String            @default("Expense")
+  date        DateTime          @default(now())
   accountId   Int
-  account     Account  @relation(fields: [accountId], references: [id])
+  account     Account           @relation(fields: [accountId], references: [id])
   categoryId  Int?
-  category    Category? @relation(fields: [categoryId], references: [id])
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  category    Category?         @relation(fields: [categoryId], references: [id])
+  labels      TransactionLabel[]
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+}
+
+model Label {
+  id          Int               @id @default(autoincrement())
+  name        String            @unique
+  transactions TransactionLabel[]
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+}
+
+model TransactionLabel {
+  transactionId Int
+  labelId       Int
+  transaction   Transaction @relation(fields: [transactionId], references: [id], onDelete: Cascade)
+  label         Label       @relation(fields: [labelId], references: [id], onDelete: Cascade)
+  createdAt     DateTime    @default(now())
+
+  @@id([transactionId, labelId])
 }
